@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Command Center (Demo) | The Gallery Cafe</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 hidden lg:flex flex-col justify-between bg-[#131A29]/90 border-r border-white/10 p-6 shrink-0">
+    <div>
+      <a href="index.html" class="flex items-center gap-3 mb-10">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#FF7A00] flex items-center justify-center text-[#0B0F19] font-display font-bold text-xl">G</div>
+        <div>
+          <span class="font-display font-bold block leading-none">Gallery Cafe</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">Admin Demo</span>
+        </div>
+      </a>
+
+      <nav aria-label="Admin Navigation" class="space-y-1.5 text-sm">
+        <a href="admin.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] font-semibold"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard</a>
+        <a href="orders.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#B6BEC9] hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-receipt w-4"></i> Orders &amp; Tables</a>
+        <a href="users.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#B6BEC9] hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-users w-4"></i> User Management</a>
+        <a href="staff.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#B6BEC9] hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-bell-concierge w-4"></i> Staff Portal</a>
+        <div class="pt-4 pb-1 px-4 text-[10px] uppercase tracking-widest text-[#7B8499]">Food Studio (Demo)</div>
+        <a href="#menu-studio" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#B6BEC9] hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-plus w-4"></i> Add &amp; Manage Dishes</a>
+        <a href="menu.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#B6BEC9] hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-utensils w-4"></i> View Live Menu</a>
+      </nav>
+    </div>
+
+    <div class="space-y-2 pt-6 border-t border-white/10">
+      <button onclick="TGCStore.resetDemoData(); showToast('Demo data reset to defaults', 'gold'); renderAdmin();" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs text-[#D4AF37] hover:bg-white/5"><i class="fa-solid fa-rotate-left"></i> Reset Demo Data</button>
+      <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs text-[#B6BEC9] hover:text-white"><i class="fa-solid fa-globe"></i> View Live Site</a>
+      <a href="account.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs text-[#FF4D4D] hover:bg-[#FF4D4D]/10"><i class="fa-solid fa-right-from-bracket"></i> Exit Demo</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-5 sm:p-8 overflow-y-auto">
+    <div class="demo-banner rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3 text-xs text-[#F3D97D]">
+      <span><i class="fa-solid fa-circle-info mr-2"></i><strong>DEMO MODE:</strong> This Admin Dashboard uses sample records and browser localStorage. No database or secure authentication is active.</span>
+      <a href="index.html" class="underline hover:text-white">Back to Public Site</a>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Executive Overview</span>
+        <h1 class="font-display text-3xl font-bold mt-1">Admin Command Center</h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="#menu-studio" class="btn-gold px-4 py-2.5 rounded-full text-xs"><i class="fa-solid fa-plus mr-1"></i>Add Dish</a>
+        <a href="orders.html" class="btn-glass px-4 py-2.5 rounded-full text-xs">Manage Orders</a>
+        <a href="users.html" class="btn-glass px-4 py-2.5 rounded-full text-xs">Users</a>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between text-xs text-[#B6BEC9] mb-2">
+          <span>Sample Revenue</span><i class="fa-solid fa-coins text-[#D4AF37]"></i>
+        </div>
+        <div class="font-display text-2xl sm:text-3xl font-bold text-gold-gradient">LKR 1.84M</div>
+        <span class="text-[11px] text-[#00D26A]"><i class="fa-solid fa-arrow-trend-up mr-1"></i>Demo Projection</span>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between text-xs text-[#B6BEC9] mb-2">
+          <span>Orders &amp; Bookings</span><i class="fa-solid fa-calendar-check text-[#FF7A00]"></i>
+        </div>
+        <div id="kpi-orders" class="font-display text-2xl sm:text-3xl font-bold">0</div>
+        <span id="kpi-pending" class="text-[11px] text-[#D4AF37]">0 pending review</span>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between text-xs text-[#B6BEC9] mb-2">
+          <span>Demo Users</span><i class="fa-solid fa-users text-[#00D26A]"></i>
+        </div>
+        <div id="kpi-users" class="font-display text-2xl sm:text-3xl font-bold">0</div>
+        <span class="text-[11px] text-[#B6BEC9]">Admins, Staff &amp; Guests</span>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between text-xs text-[#B6BEC9] mb-2">
+          <span>Menu Dishes</span><i class="fa-solid fa-utensils text-[#D4AF37]"></i>
+        </div>
+        <div id="kpi-dishes" class="font-display text-2xl sm:text-3xl font-bold">0</div>
+        <span class="text-[11px] text-[#B6BEC9]">Across 11 categories</span>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid lg:grid-cols-12 gap-6 mb-8">
+      <div class="lg:col-span-8 glass-card rounded-3xl p-6">
+        <h3 class="font-display text-lg font-bold mb-4">Revenue Trends (Sample 2026)</h3>
+        <canvas id="revenueChart" height="110"></canvas>
+      </div>
+      <div class="lg:col-span-4 glass-card rounded-3xl p-6">
+        <h3 class="font-display text-lg font-bold mb-4">Category Popularity</h3>
+        <canvas id="categoryChart" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- Recent Orders & Reservations -->
+    <div class="glass-card rounded-3xl p-6 overflow-x-auto mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-xl font-bold">Recent Orders &amp; Reservations (Demo)</h3>
+        <a href="orders.html" class="text-xs text-[#D4AF37] hover:underline">Manage All <i class="fa-solid fa-arrow-right ml-1"></i></a>
+      </div>
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-white/10 text-xs uppercase text-[#D4AF37]">
+            <th class="py-3 px-3">ID</th>
+            <th class="py-3 px-3">Guest</th>
+            <th class="py-3 px-3">Food / Reservation</th>
+            <th class="py-3 px-3">Qty</th>
+            <th class="py-3 px-3">Table</th>
+            <th class="py-3 px-3">Parking</th>
+            <th class="py-3 px-3">Status</th>
+          </tr>
+        </thead>
+        <tbody id="admin-recent-orders" class="divide-y divide-white/10"></tbody>
+      </table>
+    </div>
+
+    <!-- Menu & Category Management Studio (Demo Mode) -->
+    <div id="menu-studio" class="glass-card rounded-3xl p-6 sm:p-8 border border-[#D4AF37]/30">
+      <div class="mb-6">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Admin Food Studio (Demo Mode)</span>
+        <h2 class="font-display text-2xl font-bold mt-1">Add New Dish to Local Menu</h2>
+        <p class="text-xs text-[#B6BEC9] mt-1">Dishes added here are stored in your browser's localStorage and appear immediately on the Signature Menu.</p>
+      </div>
+      <form id="admin-add-dish-form" class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label for="ad-name" class="text-xs text-[#B6BEC9] mb-1.5 block">Dish Name *</label>
+          <input id="ad-name" type="text" required placeholder="e.g. Jaffna Crab Curry" class="luxury-input" />
+        </div>
+        <div>
+          <label for="ad-cat" class="text-xs text-[#B6BEC9] mb-1.5 block">Category *</label>
+          <select id="ad-cat" class="luxury-input">
+            <option value="Sri Lankan">Sri Lankan</option>
+            <option value="Italian">Italian</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Seafood">Seafood</option>
+            <option value="Burgers">Burgers</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Pasta">Pasta</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Indian">Indian</option>
+            <option value="BBQ & Grill">BBQ &amp; Grill</option>
+            <option value="Desserts">Desserts</option>
+            <option value="Beverages">Beverages</option>
+          </select>
+        </div>
+        <div>
+          <label for="ad-price" class="text-xs text-[#B6BEC9] mb-1.5 block">Price (LKR) *</label>
+          <input id="ad-price" type="number" min="100" required placeholder="2450" class="luxury-input" />
+        </div>
+        <div>
+          <label for="ad-img" class="text-xs text-[#B6BEC9] mb-1.5 block">Image URL (Optional)</label>
+          <input id="ad-img" type="url" placeholder="https://images.unsplash.com/..." class="luxury-input" />
+        </div>
+        <div class="md:col-span-2">
+          <label for="ad-desc" class="text-xs text-[#B6BEC9] mb-1.5 block">Culinary Description *</label>
+          <textarea id="ad-desc" rows="2" required placeholder="Describe flavors, ingredients, and presentation..." class="luxury-input"></textarea>
+        </div>
+        <div class="md:col-span-2 flex justify-end">
+          <button type="submit" class="btn-gold px-8 py-3 rounded-full text-sm font-semibold">Publish Dish (Demo)</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    function renderAdmin() {
+      const orders = window.TGCStore.getOrders();
+      const users = window.TGCStore.getDemoUsers();
+      const dishes = window.TGCStore.getAllMenuItems();
+      const pending = orders.filter((o) => (o.status || 'pending') === 'pending').length;
+
+      document.getElementById('kpi-orders').textContent = orders.length;
+      document.getElementById('kpi-pending').textContent = `${pending} pending review`;
+      document.getElementById('kpi-users').textContent = users.length;
+      document.getElementById('kpi-dishes').textContent = dishes.length;
+
+      const tbody = document.getElementById('admin-recent-orders');
+      tbody.innerHTML = orders.slice(0, 8).map((o) => {
+        const badge = o.status === 'accepted'
+          ? 'bg-[#00D26A]/20 text-[#00D26A]'
+          : (o.status === 'rejected' ? 'bg-[#FF4D4D]/20 text-[#FF4D4D]' : 'bg-[#D4AF37]/20 text-[#D4AF37]');
+        return `
+          <tr class="hover:bg-white/5">
+            <td class="py-3 px-3">#${o.id}</td>
+            <td class="py-3 px-3 font-medium">${o.username || '-'}</td>
+            <td class="py-3 px-3">${o.food || 'Parking Booking'}</td>
+            <td class="py-3 px-3">${o.quantity ?? '-'}</td>
+            <td class="py-3 px-3">${o.table_number ? 'Table #' + o.table_number : '-'}</td>
+            <td class="py-3 px-3">${o.parking_slot ? 'P-' + o.parking_slot : '-'}</td>
+            <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-xs ${badge}">${o.status || 'pending'}</span></td>
+          </tr>`;
+      }).join('');
+    }
+
+    document.getElementById('admin-add-dish-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('ad-name').value.trim();
+      const category = document.getElementById('ad-cat').value;
+      const price = parseFloat(document.getElementById('ad-price').value) || 1500;
+      const image = document.getElementById('ad-img').value.trim() || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85';
+      const description = document.getElementById('ad-desc').value.trim();
+
+      window.TGCStore.addCustomMenuItem({
+        id: 'demo-' + Date.now(),
+        category,
+        name,
+        price,
+        rating: 4.9,
+        reviews: 1,
+        prepTime: '18 mins',
+        tag: 'Demo Added',
+        trending: true,
+        popular: true,
+        image,
+        description
+      });
+      e.target.reset();
+      renderAdmin();
+      window.showToast(`Added "${name}" to Demo Menu!`, 'success');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAdmin();
+      if (window.Chart) {
+        new Chart(document.getElementById('revenueChart'), {
+          type: 'line',
+          data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+            datasets: [{
+              label: 'Revenue (LKR K)',
+              data: [920, 1150, 1080, 1420, 1610, 1750, 1840],
+              borderColor: '#D4AF37',
+              backgroundColor: 'rgba(212,175,55,0.12)',
+              fill: true,
+              tension: 0.4
+            }]
+          },
+          options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#7B8499' } }, y: { ticks: { color: '#7B8499' } } } }
+        });
+
+        new Chart(document.getElementById('categoryChart'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Sri Lankan', 'Burgers & Pizza', 'Seafood', 'Beverages'],
+            datasets: [{
+              data: [34, 28, 22, 16],
+              backgroundColor: ['#D4AF37', '#FF7A00', '#00D26A', '#38BDF8'],
+              borderWidth: 0
+            }]
+          },
+          options: { plugins: { legend: { labels: { color: '#B6BEC9' } } } }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

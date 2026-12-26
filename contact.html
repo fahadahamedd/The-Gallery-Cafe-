@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | The Gallery Cafe</title>
+  <meta name="description" content="Contact The Gallery Cafe Colombo for private events, dietary inquiries, or reservations." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.3em] text-[#D4AF37]">Guest Concierge</span>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold mt-2">Connect With <span class="text-gold-gradient">Us</span></h1>
+        <p class="text-sm text-[#B6BEC9] mt-3">Private event inquiries, dietary requests, or feedback — explore our concierge details below.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 mb-16">
+        <div class="lg:col-span-6 glass-card rounded-3xl p-8">
+          <h2 class="font-display text-2xl font-bold mb-2">Send a Direct Message</h2>
+          <p class="text-xs text-[#7B8499] mb-6">Demo contact form — validates input and displays confirmation without a backend server.</p>
+          <form onsubmit="event.preventDefault(); showToast('Demo: Thank you! Message validated locally.', 'success'); this.reset();" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <input type="text" required aria-label="Your Name" placeholder="Your Name" class="luxury-input" />
+              <input type="email" required aria-label="Email Address" placeholder="Email Address" class="luxury-input" />
+            </div>
+            <input type="text" required aria-label="Subject" placeholder="Subject (e.g. Private Event, Dietary Inquiry)" class="luxury-input" />
+            <textarea rows="4" required aria-label="Message" placeholder="Your message..." class="luxury-input"></textarea>
+            <button type="submit" class="btn-gold w-full py-3.5 rounded-full text-sm font-semibold">Send Message (Demo) <i class="fa-solid fa-paper-plane ml-2"></i></button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div class="glass-card rounded-3xl p-8 space-y-4 text-sm text-[#B6BEC9]">
+            <h3 class="font-display text-xl font-bold text-white">Colombo Flagship</h3>
+            <p class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-[#D4AF37]"></i> No. 2 Alfred House Road, Colombo 00300</p>
+            <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-[#D4AF37]"></i> +94 11 258 2162</p>
+            <p class="flex items-center gap-3"><i class="fa-solid fa-envelope text-[#D4AF37]"></i> concierge@thegallerycafe.lk</p>
+            <p class="flex items-center gap-3"><i class="fa-solid fa-clock text-[#D4AF37]"></i> Open Daily: 10:00 AM – 11:30 PM</p>
+          </div>
+          <div class="glass-card rounded-3xl overflow-hidden h-64">
+            <iframe title="Map" class="w-full h-full grayscale contrast-125 opacity-85" src="https://maps.google.com/maps?q=Colombo%2003%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <h2 class="font-display text-3xl font-bold text-center mb-8">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="glass-card rounded-2xl p-5 cursor-pointer" open>
+            <summary class="font-semibold text-white">Do you offer dedicated parking for guests?</summary>
+            <p class="text-sm text-[#B6BEC9] mt-2">Yes! You can reserve a dedicated parking slot online in advance via our <a href="parking.html" class="text-[#D4AF37] underline">Parking Slot Booking</a> portal.</p>
+          </details>
+          <details class="glass-card rounded-2xl p-5 cursor-pointer">
+            <summary class="font-semibold text-white">Are vegetarian, halal, and gluten-free options available?</summary>
+            <p class="text-sm text-[#B6BEC9] mt-2">Yes, our kitchen prepares dedicated halal meats, plant-based Sri Lankan curries, and gluten-free grilled seafood platters.</p>
+          </details>
+          <details class="glass-card rounded-2xl p-5 cursor-pointer">
+            <summary class="font-semibold text-white">Can I pre-order dishes with my table reservation?</summary>
+            <p class="text-sm text-[#B6BEC9] mt-2">Absolutely. Add dishes to your cart via our <a href="menu.html" class="text-[#D4AF37] underline">Menu</a> or <a href="preorder.html" class="text-[#D4AF37] underline">Express Pre-Order</a> page.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

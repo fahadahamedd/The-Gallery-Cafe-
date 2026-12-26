@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout (Demo) | The Gallery Cafe</title>
+  <meta name="description" content="Demonstration checkout flow for The Gallery Cafe static site." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="demo-banner rounded-2xl p-4 mb-6 flex items-center gap-3 text-xs text-[#F3D97D]">
+        <i class="fa-solid fa-circle-info text-base"></i>
+        <span><strong>DEMO MODE:</strong> No real payment is processed. Confirming saves a temporary order in your browser's localStorage.</span>
+      </div>
+
+      <div id="checkout-card" class="glass-card rounded-3xl p-8 border border-[#D4AF37]/30">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Order Summary</span>
+        <h1 class="font-display text-3xl font-bold mt-1 mb-6">Confirm Your Order</h1>
+        <div id="checkout-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const bodyEl = document.getElementById('checkout-body');
+      const items = window.TGCStore.getCart();
+      const user = window.TGCStore.getDemoUser();
+
+      if (!items.length) {
+        bodyEl.innerHTML = `
+          <div class="text-center py-8">
+            <p class="text-sm text-[#B6BEC9] mb-5">Your cart is currently empty.</p>
+            <a href="menu.html" class="btn-gold px-7 py-3 rounded-full text-sm inline-block">Browse Menu</a>
+          </div>`;
+        return;
+      }
+
+      let total = 0;
+      const itemsHtml = items.map((item) => {
+        const sub = Number(item.price) * (item.qty || 1);
+        total += sub;
+        return `
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div>
+              <h4 class="font-semibold">${item.name}</h4>
+              <span class="text-xs text-[#B6BEC9]">Quantity: ${item.qty}</span>
+            </div>
+            <span class="font-semibold text-[#D4AF37]">LKR ${sub.toLocaleString()}</span>
+          </div>`;
+      }).join('');
+
+      bodyEl.innerHTML = `
+        <div class="space-y-3 mb-6">${itemsHtml}</div>
+        <div class="flex items-center justify-between py-4 border-t border-white/10 mb-6">
+          <span class="text-sm text-[#B6BEC9]">Total Payable (Demo)</span>
+          <span class="font-display text-3xl font-bold text-gold-gradient">LKR ${total.toLocaleString()}</span>
+        </div>
+        <form id="checkout-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="co-name" class="text-xs text-[#B6BEC9] mb-1.5 block">Guest Name *</label>
+              <input id="co-name" type="text" required value="${user ? user.username : ''}" placeholder="Your name" class="luxury-input" />
+            </div>
+            <div>
+              <label for="co-time" class="text-xs text-[#B6BEC9] mb-1.5 block">Preferred Dining / Pickup Time</label>
+              <input id="co-time" type="time" value="19:30" class="luxury-input" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="cart.html" class="btn-glass px-6 py-3.5 rounded-full text-sm">Back to Cart</a>
+            <button type="submit" class="btn-gold flex-1 py-3.5 rounded-full text-sm font-semibold">Confirm &amp; Place Demo Order</button>
+          </div>
+        </form>`;
+
+      document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const guestName = document.getElementById('co-name').value.trim() || 'Demo Guest';
+        const estTime = document.getElementById('co-time').value || '19:30';
+        items.forEach((item) => {
+          window.TGCStore.addOrder({
+            username: guestName,
+            food: item.name,
+            quantity: item.qty || 1,
+            table_number: null,
+            delivery_estimated_time: estTime,
+            parking_slot: null,
+            status: 'pending',
+            total: Number(item.price) * (item.qty || 1)
+          });
+        });
+        window.TGCStore.clearCart();
+        window.location.href = 'thankyou.html';
+      });
+    })();
+  </script>
+</body>
+</html>

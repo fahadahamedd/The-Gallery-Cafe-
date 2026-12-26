@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders &amp; Table Management (Demo) | The Gallery Cafe</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="demo-banner rounded-2xl p-4 mb-6 flex items-center gap-3 text-xs text-[#F3D97D]">
+        <i class="fa-solid fa-circle-info text-base"></i>
+        <span><strong>DEMO MODE:</strong> Order status updates, table assignments, and estimated times are saved locally in your browser.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Kitchen &amp; Floor Control</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">Orders &amp; Table Management</h1>
+        </div>
+        <div class="flex gap-2">
+          <a href="staff.html" class="btn-glass px-5 py-2.5 rounded-full text-xs">Staff Portal</a>
+          <a href="admin.html" class="btn-glass px-5 py-2.5 rounded-full text-xs">Back to Admin</a>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-xs uppercase text-[#D4AF37]">
+              <th class="py-3 px-3">ID</th>
+              <th class="py-3 px-3">Customer</th>
+              <th class="py-3 px-3">Food / Booking</th>
+              <th class="py-3 px-3">Qty</th>
+              <th class="py-3 px-3">Status</th>
+              <th class="py-3 px-3">Assign Table &amp; Time</th>
+            </tr>
+          </thead>
+          <tbody id="orders-mgmt-body" class="divide-y divide-white/10"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    function renderOrdersTable() {
+      const orders = window.TGCStore.getOrders();
+      const tbody = document.getElementById('orders-mgmt-body');
+      tbody.innerHTML = orders.map((row) => {
+        const badge = row.status === 'accepted'
+          ? 'bg-[#00D26A]/20 text-[#00D26A]'
+          : (row.status === 'rejected' ? 'bg-[#FF4D4D]/20 text-[#FF4D4D]' : 'bg-[#D4AF37]/20 text-[#D4AF37]');
+        const statusLabel = (row.status || 'pending').charAt(0).toUpperCase() + (row.status || 'pending').slice(1);
+        return `
+          <tr class="hover:bg-white/5">
+            <td class="py-3.5 px-3 font-semibold">#${row.id}</td>
+            <td class="py-3.5 px-3">${row.username || '-'}</td>
+            <td class="py-3.5 px-3">${row.food || 'Parking Reservation'}</td>
+            <td class="py-3.5 px-3">${row.quantity ?? '-'}</td>
+            <td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-full text-xs ${badge}">${statusLabel}</span></td>
+            <td class="py-3.5 px-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="tbl-${row.id}" type="number" value="${row.table_number ?? ''}" placeholder="Table #" aria-label="Table number for order ${row.id}" class="luxury-input w-24 py-1.5 text-xs" />
+                <input id="time-${row.id}" type="time" value="${row.delivery_estimated_time ?? ''}" aria-label="Estimated time for order ${row.id}" class="luxury-input w-32 py-1.5 text-xs" />
+                <button onclick="updateOrderStatus(${row.id}, 'accepted')" class="px-3 py-1.5 rounded-lg bg-[#00D26A]/20 text-[#00D26A] hover:bg-[#00D26A] hover:text-[#0B0F19] text-xs font-semibold transition">Accept</button>
+                <button onclick="updateOrderStatus(${row.id}, 'rejected')" class="px-3 py-1.5 rounded-lg bg-[#FF4D4D]/20 text-[#FF4D4D] hover:bg-[#FF4D4D] hover:text-white text-xs font-semibold transition">Reject</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function updateOrderStatus(id, status) {
+      const tblVal = document.getElementById(`tbl-${id}`).value;
+      const timeVal = document.getElementById(`time-${id}`).value;
+      const orders = window.TGCStore.getOrders().map((o) => {
+        if (o.id !== id) return o;
+        return {
+          ...o,
+          status,
+          table_number: tblVal ? parseInt(tblVal, 10) : o.table_number,
+          delivery_estimated_time: timeVal || o.delivery_estimated_time
+        };
+      });
+      window.TGCStore.saveOrders(orders);
+      renderOrdersTable();
+      window.showToast(`Demo Order #${id} marked as ${status}`, status === 'accepted' ? 'success' : 'gold');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderOrdersTable);
+  </script>
+</body>
+</html>

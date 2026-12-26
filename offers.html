@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offers &amp; Events | The Gallery Cafe</title>
+  <meta name="description" content="Seasonal tasting nights, jazz events, and exclusive dining offers at The Gallery Cafe Colombo." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.3em] text-[#FF7A00]">Exclusive Privileges</span>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold mt-2">Offers &amp; <span class="text-gold-gradient">Live Events</span></h1>
+        <p class="text-sm text-[#B6BEC9] mt-3">Seasonal tasting experiences, weekend jazz nights, and curated family packages.</p>
+      </div>
+
+      <!-- Countdown Banner -->
+      <div class="glass-card rounded-3xl p-8 sm:p-10 mb-14 border border-[#D4AF37]/40 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="px-3 py-1 rounded-full bg-[#FF7A00]/20 text-[#FF7A00] text-xs font-bold">UPCOMING SIGNATURE EVENT</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold">Candlelight Jazz &amp; Seafood Buffet Night</h2>
+          <p class="text-sm text-[#B6BEC9]">Live acoustic jazz quartet, unlimited coastal seafood grill, and complimentary welcome botanical mocktail.</p>
+          <a href="reservation.html" class="btn-gold px-6 py-3 rounded-full inline-block text-sm mt-2">Reserve Event Table</a>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-4 gap-3 text-center" id="event-countdown">
+          <div class="glass-card rounded-2xl p-4"><div id="cd-days" class="font-display text-3xl font-bold text-[#D4AF37]">03</div><span class="text-[11px] text-[#7B8499]">Days</span></div>
+          <div class="glass-card rounded-2xl p-4"><div id="cd-hrs" class="font-display text-3xl font-bold text-[#D4AF37]">14</div><span class="text-[11px] text-[#7B8499]">Hours</span></div>
+          <div class="glass-card rounded-2xl p-4"><div id="cd-min" class="font-display text-3xl font-bold text-[#D4AF37]">42</div><span class="text-[11px] text-[#7B8499]">Mins</span></div>
+          <div class="glass-card rounded-2xl p-4"><div id="cd-sec" class="font-display text-3xl font-bold text-[#FF7A00]">19</div><span class="text-[11px] text-[#7B8499]">Secs</span></div>
+        </div>
+      </div>
+
+      <!-- Ongoing Promotions -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-[#00D26A] uppercase tracking-wider">Happy Hour · 3PM – 6PM</span>
+            <h3 class="font-display text-2xl font-bold mt-2 mb-2">Reserve Coffee 2-for-1</h3>
+            <p class="text-sm text-[#B6BEC9] mb-4">Order any single-origin Reserve Pour-Over or Iced Caramel Macchiato and enjoy a second cup complimentary.</p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+            <button onclick="navigator.clipboard?.writeText('RESERVE241'); showToast('Promo code RESERVE241 copied!', 'success');" class="text-xs px-3 py-1 rounded-lg bg-white/5 text-[#D4AF37] hover:bg-white/10">CODE: RESERVE241</button>
+            <a href="menu.html?category=Beverages" class="text-xs text-[#D4AF37] hover:underline">Order Now</a>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">Family Combo · Save 25%</span>
+            <h3 class="font-display text-2xl font-bold mt-2 mb-2">Royal Ceylon Feast (For 4)</h3>
+            <p class="text-sm text-[#B6BEC9] mb-4">2 Chicken Biryani, 1 Signature Kottu, Charcoal Tandoori Chicken, and 4 Fresh Juices for LKR 6,400.</p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+            <button onclick="navigator.clipboard?.writeText('CEYLON4'); showToast('Promo code CEYLON4 copied!', 'success');" class="text-xs px-3 py-1 rounded-lg bg-white/5 text-[#D4AF37] hover:bg-white/10">CODE: CEYLON4</button>
+            <a href="menu.html?category=Sri+Lankan" class="text-xs text-[#D4AF37] hover:underline">Order Now</a>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-[#FF7A00] uppercase tracking-wider">Private Celebrations</span>
+            <h3 class="font-display text-2xl font-bold mt-2 mb-2">Birthday &amp; Corporate Suites</h3>
+            <p class="text-sm text-[#B6BEC9] mb-4">Complimentary Molten Lava Cake platter and custom table floral styling for groups of 6 or more.</p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+            <span class="text-xs text-[#7B8499]">VIP Private Room</span>
+            <a href="reservation.html" class="text-xs text-[#D4AF37] hover:underline">Book Suite</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const target = Date.now() + 3 * 86400000 + 14 * 3600000;
+      function tick() {
+        const diff = Math.max(0, target - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+        document.getElementById('cd-hrs').textContent = String(h).padStart(2, '0');
+        document.getElementById('cd-min').textContent = String(m).padStart(2, '0');
+        document.getElementById('cd-sec').textContent = String(s).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>

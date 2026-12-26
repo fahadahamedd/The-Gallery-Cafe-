@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Parking Slot Booking | The Gallery Cafe</title>
+  <meta name="description" content="Reserve a dedicated VIP valet parking bay at The Gallery Cafe Colombo." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Smart Valet &amp; Parking</span>
+        <h1 class="font-display text-4xl font-bold mt-2">Reserve Your <span class="text-gold-gradient">Parking Slot</span></h1>
+        <p class="text-sm text-[#B6BEC9] mt-2">Select an available VIP bay below. Illuminated bays are ready for instant demo reservation.</p>
+      </div>
+
+      <div class="demo-banner rounded-2xl p-4 mb-6 flex items-center justify-between gap-3 text-xs text-[#F3D97D]">
+        <span><i class="fa-solid fa-circle-info mr-2"></i><strong>DEMO MODE:</strong> Parking bays include sample reservations and your local browser bookings.</span>
+        <button onclick="localStorage.removeItem('tgc_demo_parking'); renderParking();" class="underline hover:text-white shrink-0">Reset Demo Bays</button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-[#D4AF37]/30 mb-8">
+        <div class="mb-5">
+          <label for="park-guest-name" class="text-xs text-[#B6BEC9] mb-1.5 block">Guest Name for Valet Tag</label>
+          <input id="park-guest-name" type="text" placeholder="Enter your name (e.g. Amaya)" class="luxury-input max-w-sm" />
+        </div>
+        <div id="parking-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-4"></div>
+      </div>
+
+      <div id="reserved-bays-card" class="glass-card rounded-3xl p-6">
+        <h3 class="font-display text-xl font-bold mb-4">Current Reserved Bays (Demo)</h3>
+        <div id="reserved-bays-list" class="grid sm:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const nameInput = document.getElementById('park-guest-name');
+      const user = window.TGCStore.getDemoUser();
+      if (user) nameInput.value = user.username;
+
+      window.renderParking = function () {
+        const booked = window.TGCStore.getParkingSlots();
+        const bookedNums = new Set(booked.map((b) => Number(b.slot)));
+        const grid = document.getElementById('parking-grid');
+
+        let html = '';
+        for (let i = 1; i <= 10; i++) {
+          const isBooked = bookedNums.has(i);
+          html += `
+            <button ${isBooked ? 'disabled' : `onclick="bookBay(${i})"`}
+              class="p-5 rounded-2xl border text-center transition ${isBooked ? 'bg-[#FF4D4D]/10 border-[#FF4D4D]/30 text-[#FF4D4D] cursor-not-allowed opacity-60' : 'bg-white/5 border-white/15 hover:border-[#D4AF37] hover:bg-[#D4AF37]/15 text-white'}">
+              <i class="fa-solid fa-car text-2xl mb-2 block ${isBooked ? 'text-[#FF4D4D]' : 'text-[#D4AF37]'}"></i>
+              <span class="font-display font-bold block">Bay P-${i}</span>
+              <span class="text-[10px] uppercase tracking-wider">${isBooked ? 'Occupied' : 'Available'}</span>
+            </button>`;
+        }
+        grid.innerHTML = html;
+
+        document.getElementById('reserved-bays-list').innerHTML = booked.map((bs) => `
+          <div class="p-3 rounded-xl bg-white/5 flex items-center justify-between">
+            <span>Bay <strong>P-${bs.slot}</strong></span>
+            <span class="text-[#D4AF37]">${bs.username}</span>
+          </div>`).join('');
+      };
+
+      window.bookBay = function (slot) {
+        const guest = (nameInput.value || '').trim() || 'Demo Guest';
+        const res = window.TGCStore.bookParkingSlot(slot, guest);
+        window.showToast(res.message, res.ok ? 'success' : 'error');
+        window.renderParking();
+      };
+
+      window.renderParking();
+    })();
+  </script>
+</body>
+</html>

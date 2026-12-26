@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dish Details | The Gallery Cafe</title>
+  <meta name="description" content="View dish ingredients, nutritional profile, and order online from The Gallery Cafe Colombo." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-24 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a href="menu.html" class="inline-flex items-center gap-2 text-xs text-[#B6BEC9] hover:text-[#D4AF37] mb-6">
+        <i class="fa-solid fa-arrow-left"></i> Back to Signature Menu
+      </a>
+
+      <div id="food-detail-container" class="grid lg:grid-cols-12 gap-10 items-start"></div>
+
+      <!-- Recently Viewed -->
+      <div id="recent-section" class="mt-16 hidden">
+        <h2 class="font-display text-2xl font-bold mb-5">Recently Viewed</h2>
+        <div id="recent-foods-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+      </div>
+
+      <!-- Related Foods -->
+      <div class="mt-16">
+        <h2 class="font-display text-3xl font-bold mb-6">Chef Recommends <span class="text-gold-gradient">Pairings</span></h2>
+        <div id="related-foods-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Mobile Action Bar -->
+  <div id="mobile-sticky-order" class="lg:hidden fixed bottom-14 inset-x-0 z-40 px-4 py-3 bg-[#131A29]/95 backdrop-blur-xl border-t border-[#D4AF37]/30 flex items-center justify-between">
+    <div>
+      <span class="text-[11px] text-[#B6BEC9] block">Price</span>
+      <span id="mobile-detail-price" class="font-accent font-bold text-[#D4AF37]">LKR 0</span>
+    </div>
+    <button onclick="document.getElementById('detail-order-btn')?.click()" class="btn-gold px-6 py-2.5 rounded-full text-xs">Add to Cart</button>
+  </div>
+
+  <div id="tgc-footer"></div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const idParam = params.get('id');
+      const allItems = window.TGCStore.getAllMenuItems();
+      const item = allItems.find((m) => m.id === idParam) || allItems[0];
+      if (!item) return;
+
+      document.title = `${item.name} | The Gallery Cafe`;
+      window.TGCStore.addRecentlyViewed(item.id);
+      document.getElementById('mobile-detail-price').textContent = `LKR ${Number(item.price).toLocaleString()}`;
+
+      const imgs = item.gallery && item.gallery.length ? item.gallery : [item.image];
+      const container = document.getElementById('food-detail-container');
+      const safeName = item.name.replace(/'/g, "\\'");
+
+      function renderDetail() {
+        const isFav = window.TGCStore.getFavorites().includes(item.id);
+        container.innerHTML = `
+          <div class="lg:col-span-6 space-y-4">
+            <div class="glass-card rounded-3xl overflow-hidden h-80 sm:h-[460px] relative group">
+              <img id="main-detail-img" src="${imgs[0]}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0B0F19]/80 text-xs text-[#D4AF37] border border-[#D4AF37]/40">${item.category}</span>
+            </div>
+            <div class="flex gap-3 overflow-x-auto pb-1">
+              ${imgs.map((src, i) => `
+                <button onclick="document.getElementById('main-detail-img').src='${src}'" class="w-20 h-20 rounded-2xl overflow-hidden border-2 ${i === 0 ? 'border-[#D4AF37]' : 'border-white/10'} shrink-0 hover:border-[#D4AF37] transition">
+                  <img src="${src}" alt="${item.name} view ${i + 1}" class="w-full h-full object-cover" />
+                </button>`).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <div class="flex items-center gap-3 text-xs text-[#D4AF37] mb-2">
+                <span><i class="fa-solid fa-star mr-1"></i>${item.rating || 4.9} (${item.reviews || 120} reviews)</span>
+                <span class="text-white/30">•</span>
+                <span class="text-[#00D26A]"><i class="fa-solid fa-circle-check mr-1"></i>Available Now</span>
+              </div>
+              <h1 class="font-display text-3xl sm:text-5xl font-bold">${item.name}</h1>
+              <div class="font-accent text-2xl sm:text-3xl font-bold text-gold-gradient mt-3">LKR ${Number(item.price).toLocaleString()}</div>
+            </div>
+
+            <p class="text-[#B6BEC9] leading-relaxed">${item.description}</p>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div class="glass-card rounded-2xl p-4 text-center">
+                <i class="fa-solid fa-fire text-[#FF7A00] mb-1"></i>
+                <div class="text-xs text-[#7B8499]">Calories</div>
+                <div class="text-sm font-semibold">${item.calories || '640 kcal'}</div>
+              </div>
+              <div class="glass-card rounded-2xl p-4 text-center">
+                <i class="fa-solid fa-clock text-[#D4AF37] mb-1"></i>
+                <div class="text-xs text-[#7B8499]">Prep Time</div>
+                <div class="text-sm font-semibold">${item.prepTime || '16 mins'}</div>
+              </div>
+              <div class="glass-card rounded-2xl p-4 text-center">
+                <i class="fa-solid fa-pepper-hot text-[#FF4D4D] mb-1"></i>
+                <div class="text-xs text-[#7B8499]">Spice Level</div>
+                <div class="text-sm font-semibold">${item.spice || 'Medium'}</div>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5">
+              <h3 class="font-display text-lg font-bold mb-3">Key Ingredients</h3>
+              <div class="flex flex-wrap gap-2">
+                ${(item.ingredients || ['Chef Signature Blend', 'Fresh Seasonal Produce']).map((ing) => `<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#B6BEC9]">${ing}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <div class="flex items-center glass-card rounded-full px-3 py-1.5">
+                <button onclick="const q=document.getElementById('detail-qty'); q.value=Math.max(1, Number(q.value)-1)" aria-label="Decrease quantity" class="w-8 h-8 rounded-full hover:bg-white/10 text-sm">-</button>
+                <input id="detail-qty" type="number" value="1" min="1" max="20" aria-label="Quantity" class="w-12 bg-transparent text-center font-semibold focus:outline-none" />
+                <button onclick="const q=document.getElementById('detail-qty'); q.value=Math.min(20, Number(q.value)+1)" aria-label="Increase quantity" class="w-8 h-8 rounded-full hover:bg-white/10 text-sm">+</button>
+              </div>
+              <button id="detail-order-btn" class="btn-gold flex-1 py-4 px-6 rounded-full text-sm font-semibold">
+                Add to Cart <i class="fa-solid fa-bag-shopping ml-2"></i>
+              </button>
+              <button id="detail-fav-btn" aria-label="Toggle favorite" class="w-14 h-14 rounded-full btn-glass flex items-center justify-center text-lg ${isFav ? 'text-[#FF4D4D]' : 'hover:text-[#FF4D4D]'}">
+                <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i>
+              </button>
+            </div>
+          </div>`;
+
+        document.getElementById('detail-order-btn').addEventListener('click', () => {
+          const qty = Math.max(1, parseInt(document.getElementById('detail-qty').value, 10) || 1);
+          window.TGCStore.addToCart(item, qty);
+        });
+        document.getElementById('detail-fav-btn').addEventListener('click', () => {
+          window.TGCStore.toggleFavorite(item.id, safeName);
+          renderDetail();
+        });
+      }
+      renderDetail();
+
+      // Recently Viewed
+      const recentIds = window.TGCStore.getRecentlyViewed().filter((rid) => rid !== item.id);
+      if (recentIds.length > 0) {
+        document.getElementById('recent-section').classList.remove('hidden');
+        const recentItems = recentIds.map((rid) => allItems.find((m) => m.id === rid)).filter(Boolean);
+        document.getElementById('recent-foods-grid').innerHTML = recentItems.map((r) => `
+          <a href="food-details.html?id=${encodeURIComponent(r.id)}" class="glass-card rounded-2xl overflow-hidden group">
+            <img src="${r.image}" alt="${r.name}" class="h-28 w-full object-cover group-hover:scale-105 transition" />
+            <div class="p-3">
+              <div class="text-xs font-semibold truncate">${r.name}</div>
+              <div class="text-[11px] text-[#D4AF37]">LKR ${Number(r.price).toLocaleString()}</div>
+            </div>
+          </a>`).join('');
+      }
+
+      // Related Pairings
+      const related = allItems.filter((m) => m.id !== item.id && (m.category === item.category || m.trending)).slice(0, 4);
+      document.getElementById('related-foods-grid').innerHTML = related.map((r) => `
+        <a href="food-details.html?id=${encodeURIComponent(r.id)}" class="glass-card dish-card block overflow-hidden">
+          <div class="dish-img-wrap h-44">
+            <img src="${r.image}" alt="${r.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4">
+            <div class="text-xs text-[#7B8499]">${r.category}</div>
+            <h4 class="font-display font-bold truncate">${r.name}</h4>
+            <div class="text-sm font-semibold text-[#D4AF37] mt-1">LKR ${Number(r.price).toLocaleString()}</div>
+          </div>
+        </a>`).join('');
+    })();
+  </script>
+</body>
+</html>

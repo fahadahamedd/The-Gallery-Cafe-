@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Gallery (52+) | The Gallery Cafe</title>
+  <meta name="description" content="Explore over 50+ high-resolution culinary photographs from The Gallery Cafe Colombo." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.3em] text-[#D4AF37]">Visual Feast</span>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold mt-2">Culinary <span class="text-gold-gradient">Gallery</span></h1>
+        <p class="text-sm text-[#B6BEC9] mt-3">Over 52+ high-resolution creations from our kitchens, wood-fired ovens, and espresso bar.</p>
+      </div>
+
+      <div id="gallery-filters" class="flex flex-wrap justify-center gap-2.5 mb-10">
+        <button data-cat="All" class="g-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#D4AF37] text-[#0B0F19]">All (52)</button>
+        <button data-cat="Burgers" class="g-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Burgers</button>
+        <button data-cat="Pizza" class="g-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Pizza</button>
+        <button data-cat="Pasta" class="g-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Pasta</button>
+        <button data-cat="Sri Lankan" class="g-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Sri Lankan</button>
+        <button data-cat="Seafood" class="g-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Seafood</button>
+        <button data-cat="BBQ & Grill" class="g-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">BBQ &amp; Grill</button>
+        <button data-cat="Desserts" class="g-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Desserts</button>
+        <button data-cat="Drinks" class="g-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Drinks</button>
+      </div>
+
+      <div id="full-masonry-gallery" class="masonry-grid"></div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Lightbox -->
+  <div id="gallery-lightbox" class="hidden fixed inset-0 z-[9998] bg-black/92 backdrop-blur-xl flex items-center justify-center p-4">
+    <button onclick="document.getElementById('gallery-lightbox').classList.add('hidden')" aria-label="Close Lightbox" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="gl-img" src="" alt="" class="max-h-[80vh] mx-auto rounded-2xl shadow-2xl object-contain" />
+      <p id="gl-cap" class="font-display text-xl text-[#D4AF37] mt-4"></p>
+    </div>
+  </div>
+
+  <div id="tgc-footer"></div>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const wrap = document.getElementById('full-masonry-gallery');
+      const pills = document.querySelectorAll('#gallery-filters .g-pill');
+      let activeCat = 'All';
+
+      function renderGallery() {
+        const items = activeCat === 'All' ? window.TGC_GALLERY : window.TGC_GALLERY.filter((g) => g.cat === activeCat);
+        wrap.innerHTML = items.map((g) => `
+          <div class="masonry-item glass-card rounded-2xl overflow-hidden cursor-pointer group" onclick="document.getElementById('gl-img').src='${g.img}'; document.getElementById('gl-cap').textContent='${g.title} · ${g.cat}'; document.getElementById('gallery-lightbox').classList.remove('hidden');">
+            <div class="relative overflow-hidden">
+              <img src="${g.img}" alt="${g.title}" loading="lazy" class="w-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                <div>
+                  <span class="text-[10px] uppercase tracking-widest text-[#D4AF37]">${g.cat}</span>
+                  <h4 class="font-display text-base font-bold text-white">${g.title}</h4>
+                </div>
+              </div>
+            </div>
+          </div>`).join('');
+      }
+
+      pills.forEach((p) => {
+        p.addEventListener('click', () => {
+          pills.forEach((b) => { b.classList.remove('bg-[#D4AF37]', 'text-[#0B0F19]'); b.classList.add('bg-white/5', 'text-[#B6BEC9]'); });
+          p.classList.add('bg-[#D4AF37]', 'text-[#0B0F19]');
+          p.classList.remove('bg-white/5', 'text-[#B6BEC9]');
+          activeCat = p.dataset.cat;
+          renderGallery();
+        });
+      });
+      renderGallery();
+    })();
+  </script>
+</body>
+</html>

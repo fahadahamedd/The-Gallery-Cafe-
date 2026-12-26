@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management (Demo) | The Gallery Cafe</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="demo-banner rounded-2xl p-4 mb-6 flex items-center justify-between gap-3 text-xs text-[#F3D97D]">
+        <span><i class="fa-solid fa-circle-info mr-2"></i><strong>DEMO MODE:</strong> Sample accounts only. No real user records or passwords are present.</span>
+        <button onclick="localStorage.removeItem('tgc_demo_users'); renderUsersTable(); showToast('Sample users restored', 'gold');" class="underline hover:text-white shrink-0">Restore Sample Users</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Access Control (Demo)</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">User Management</h1>
+        </div>
+        <a href="admin.html" class="btn-glass px-5 py-2.5 rounded-full text-xs">Back to Admin</a>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-xs uppercase text-[#D4AF37]">
+              <th class="py-3 px-3">ID</th>
+              <th class="py-3 px-3">Username</th>
+              <th class="py-3 px-3">Email</th>
+              <th class="py-3 px-3">User Type</th>
+              <th class="py-3 px-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-table-body" class="divide-y divide-white/10"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    function renderUsersTable() {
+      const users = window.TGCStore.getDemoUsers();
+      const tbody = document.getElementById('users-table-body');
+      tbody.innerHTML = users.map((u) => `
+        <tr class="hover:bg-white/5">
+          <td class="py-3.5 px-3">#${u.id}</td>
+          <td class="py-3.5 px-3 font-semibold">${u.username}</td>
+          <td class="py-3.5 px-3 text-[#B6BEC9]">${u.email || '-'}</td>
+          <td class="py-3.5 px-3">
+            <div class="flex items-center gap-2">
+              <select id="role-${u.id}" aria-label="Role for ${u.username}" class="luxury-input w-32 py-1.5 text-xs">
+                <option value="Admin" ${u.usertype === 'Admin' ? 'selected' : ''}>Admin</option>
+                <option value="Staff" ${u.usertype === 'Staff' ? 'selected' : ''}>Staff</option>
+                <option value="Customer" ${u.usertype === 'Customer' ? 'selected' : ''}>Customer</option>
+              </select>
+              <button onclick="saveUserRole(${u.id})" class="px-3 py-1.5 rounded-lg bg-[#D4AF37]/20 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0F19] text-xs font-semibold transition">Save</button>
+            </div>
+          </td>
+          <td class="py-3.5 px-3">
+            <button onclick="deleteDemoUser(${u.id})" class="px-3 py-1.5 rounded-lg bg-[#FF4D4D]/20 text-[#FF4D4D] hover:bg-[#FF4D4D] hover:text-white text-xs font-semibold transition">Delete</button>
+          </td>
+        </tr>`).join('') || '<tr><td colspan="5" class="py-8 text-center text-[#B6BEC9]">No demo users remaining.</td></tr>';
+    }
+
+    function saveUserRole(id) {
+      const role = document.getElementById(`role-${id}`).value;
+      const users = window.TGCStore.getDemoUsers().map((u) => u.id === id ? { ...u, usertype: role } : u);
+      window.TGCStore.saveDemoUsers(users);
+      window.showToast(`Updated demo user #${id} role to ${role}`, 'success');
+    }
+
+    function deleteDemoUser(id) {
+      const users = window.TGCStore.getDemoUsers().filter((u) => u.id !== id);
+      window.TGCStore.saveDemoUsers(users);
+      renderUsersTable();
+      window.showToast(`Removed demo user #${id}`, 'gold');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderUsersTable);
+  </script>
+</body>
+</html>

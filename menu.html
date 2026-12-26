@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signature Menu | The Gallery Cafe</title>
+  <meta name="description" content="Explore The Gallery Cafe Colombo's interactive signature menu with category, price, and dietary filters." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <!-- Hero Banner -->
+  <section class="relative py-20 overflow-hidden border-b border-white/10">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=80" alt="Menu Showcase" class="w-full h-full object-cover opacity-30" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/80 via-[#0B0F19]/85 to-[#0B0F19]"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-xs uppercase tracking-[0.3em] text-[#D4AF37]">2026 Culinary Collection</span>
+      <h1 class="font-display text-4xl sm:text-6xl font-bold mt-2 mb-4">The Gallery <span class="text-gold-gradient">Signature Menu</span></h1>
+      <p class="text-[#B6BEC9] max-w-2xl mx-auto text-sm sm:text-base">
+        Explore chef-curated global plates. Filter by category, price, or favorites, and add dishes directly to your cart.
+      </p>
+      <div class="flex flex-wrap justify-center gap-2.5 mt-7">
+        <button data-quick-cat="Sri Lankan" class="px-4 py-2 rounded-full btn-glass text-xs">Sri Lankan Kitchen</button>
+        <button data-quick-cat="Italian" class="px-4 py-2 rounded-full btn-glass text-xs">Italian Trattoria</button>
+        <button data-quick-cat="Chinese" class="px-4 py-2 rounded-full btn-glass text-xs">Chinese Wok</button>
+        <button data-quick-cat="Beverages" class="px-4 py-2 rounded-full btn-glass text-xs">Reserve Beverages</button>
+        <button id="toggle-fav-only" class="px-4 py-2 rounded-full btn-glass text-xs text-[#FF4D4D]"><i class="fa-solid fa-heart mr-1"></i>Favorites Only</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search, Filters & Grid -->
+  <section class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 mb-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-5 relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#D4AF37]"></i>
+          <input id="menu-search" type="text" aria-label="Search menu" placeholder="Instant search (e.g. Biryani, Pizza, Lava Cake)..." class="luxury-input pl-11" />
+        </div>
+        <div class="md:col-span-3">
+          <select id="menu-category" aria-label="Filter by category" class="luxury-input">
+            <option value="All">All Categories</option>
+            <option value="Sri Lankan">Sri Lankan</option>
+            <option value="Italian">Italian (Pizza, Pasta &amp; Grill)</option>
+            <option value="Burgers">Burgers</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Pasta">Pasta</option>
+            <option value="Seafood">Seafood</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Indian">Indian</option>
+            <option value="BBQ & Grill">BBQ &amp; Grill</option>
+            <option value="Desserts">Desserts</option>
+            <option value="Beverages">Beverages</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select id="menu-price" aria-label="Filter by price" class="luxury-input">
+            <option value="all">Any Price</option>
+            <option value="under1500">Under LKR 1,500</option>
+            <option value="1500-2500">LKR 1,500 – 2,500</option>
+            <option value="over2500">LKR 2,500+</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select id="menu-sort" aria-label="Sort dishes" class="luxury-input">
+            <option value="popular">Most Popular</option>
+            <option value="rating">Top Rated</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="menu-count" class="text-xs text-[#B6BEC9] mb-5"></div>
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const searchEl = document.getElementById('menu-search');
+      const catEl = document.getElementById('menu-category');
+      const priceEl = document.getElementById('menu-price');
+      const sortEl = document.getElementById('menu-sort');
+      const gridEl = document.getElementById('menu-grid');
+      const countEl = document.getElementById('menu-count');
+      const favBtn = document.getElementById('toggle-fav-only');
+      let favOnly = false;
+
+      const params = new URLSearchParams(window.location.search);
+      const initialCat = params.get('category');
+      if (initialCat) {
+        const opt = Array.from(catEl.options).find((o) => o.value.toLowerCase() === initialCat.toLowerCase());
+        if (opt) catEl.value = opt.value;
+      }
+
+      document.querySelectorAll('[data-quick-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          favOnly = false;
+          favBtn.classList.remove('border-[#FF4D4D]', 'bg-[#FF4D4D]/15');
+          catEl.value = btn.dataset.quickCat;
+          render();
+        });
+      });
+
+      favBtn.addEventListener('click', () => {
+        favOnly = !favOnly;
+        favBtn.classList.toggle('border-[#FF4D4D]', favOnly);
+        favBtn.classList.toggle('bg-[#FF4D4D]/15', favOnly);
+        render();
+      });
+
+      function render() {
+        const allItems = window.TGCStore.getAllMenuItems();
+        const q = (searchEl.value || '').trim().toLowerCase();
+        const cat = catEl.value;
+        const pr = priceEl.value;
+        const sort = sortEl.value;
+        const favs = window.TGCStore.getFavorites();
+
+        let list = allItems.filter((item) => {
+          if (favOnly && !favs.includes(item.id)) return false;
+          if (cat !== 'All') {
+            if (cat === 'Italian') {
+              if (item.category !== 'Italian' && item.dbTable !== 'italian_meal') return false;
+            } else if (item.category !== cat) {
+              return false;
+            }
+          }
+          if (pr === 'under1500' && item.price >= 1500) return false;
+          if (pr === '1500-2500' && (item.price < 1500 || item.price > 2500)) return false;
+          if (pr === 'over2500' && item.price <= 2500) return false;
+          if (q && !item.name.toLowerCase().includes(q) && !item.category.toLowerCase().includes(q) && !item.description.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (sort === 'low') list.sort((a, b) => a.price - b.price);
+        else if (sort === 'high') list.sort((a, b) => b.price - a.price);
+        else if (sort === 'rating') list.sort((a, b) => (b.rating || 4.8) - (a.rating || 4.8));
+        else list.sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0));
+
+        countEl.textContent = `Showing ${list.length} curated dishes${favOnly ? ' (Favorites)' : ''}`;
+        gridEl.innerHTML = list.map((item) => {
+          const isFav = favs.includes(item.id);
+          const safeName = item.name.replace(/'/g, "\\'");
+          const cartObj = JSON.stringify({ id: item.id, name: item.name, price: item.price, image: item.image, category: item.category });
+          return `
+            <div class="glass-card dish-card flex flex-col justify-between">
+              <div>
+                <div class="dish-img-wrap h-52">
+                  <a href="food-details.html?id=${encodeURIComponent(item.id)}">
+                    <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover" />
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0B0F19]/80 text-[10px] font-semibold text-[#D4AF37] border border-[#D4AF37]/30">${item.tag || item.category}</span>
+                  <button onclick="TGCStore.toggleFavorite('${item.id}', '${safeName}'); renderMenuPage();" aria-label="Favorite ${item.name}" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0B0F19]/75 flex items-center justify-center ${isFav ? 'text-[#FF4D4D]' : 'text-white/80 hover:text-[#FF4D4D]'}">
+                    <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart text-xs"></i>
+                  </button>
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between text-xs text-[#B6BEC9] mb-1">
+                    <span>${item.category}</span>
+                    <span class="text-[#D4AF37] font-semibold"><i class="fa-solid fa-star mr-1"></i>${item.rating || 4.8}</span>
+                  </div>
+                  <a href="food-details.html?id=${encodeURIComponent(item.id)}" class="font-display text-lg font-bold text-white hover:text-[#D4AF37] block line-clamp-1">${item.name}</a>
+                  <p class="text-xs text-[#B6BEC9] line-clamp-2 mt-1.5">${item.description}</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-white/10">
+                <span class="font-accent font-bold text-[#D4AF37]">LKR ${Number(item.price).toLocaleString()}</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick='TGCStore.addToCart(${cartObj})' class="px-3.5 py-1.5 rounded-full btn-gold text-xs font-semibold">Add</button>
+                  <a href="food-details.html?id=${encodeURIComponent(item.id)}" class="px-3 py-1.5 rounded-full btn-glass text-xs">View</a>
+                </div>
+              </div>
+            </div>`;
+        }).join('') || '<div class="col-span-full glass-card rounded-3xl p-12 text-center text-[#B6BEC9]">No dishes match your filter criteria.</div>';
+      }
+
+      window.renderMenuPage = render;
+      [searchEl, catEl, priceEl, sortEl].forEach((el) => el.addEventListener('input', render));
+      catEl.addEventListener('change', render);
+      priceEl.addEventListener('change', render);
+      sortEl.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

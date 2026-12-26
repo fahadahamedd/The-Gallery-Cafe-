@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Table Reservation | The Gallery Cafe</title>
+  <meta name="description" content="Reserve a luxury dining table at The Gallery Cafe Colombo." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.3em] text-[#D4AF37]">Priority Concierge Booking</span>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold mt-2">Reserve Your <span class="text-gold-gradient">Luxury Table</span></h1>
+        <p class="text-[#B6BEC9] mt-3 max-w-xl mx-auto text-sm">Select your preferred dining zone, date, and guest count. Demo confirmation with optional VIP parking.</p>
+      </div>
+
+      <div class="demo-banner rounded-2xl p-4 mb-6 flex items-center gap-3 text-xs text-[#F3D97D]">
+        <i class="fa-solid fa-circle-info text-base"></i>
+        <span><strong>DEMO MODE:</strong> Table reservations are simulated locally in your browser and appear in My Orders &amp; Admin/Staff Demo Portals.</span>
+      </div>
+
+      <div id="res-confirmed" class="hidden glass-card rounded-3xl p-8 sm:p-12 text-center border border-[#00D26A]/40 max-w-2xl mx-auto">
+        <div class="w-20 h-20 mx-auto rounded-full bg-[#00D26A]/20 text-[#00D26A] flex items-center justify-center text-4xl mb-6">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h2 class="font-display text-3xl font-bold mb-2">Reservation Confirmed (Demo)</h2>
+        <p class="text-sm text-[#B6BEC9] mb-6">We look forward to hosting you, <span id="conf-name" class="text-white font-semibold"></span>.</p>
+        <div class="grid grid-cols-2 gap-4 text-left bg-white/5 rounded-2xl p-5 mb-6 text-sm">
+          <div><span class="text-xs text-[#7B8499] block">Date &amp; Time</span><strong id="conf-dt"></strong></div>
+          <div><span class="text-xs text-[#7B8499] block">Guests</span><strong id="conf-guests"></strong></div>
+          <div><span class="text-xs text-[#7B8499] block">Dining Zone</span><strong id="conf-zone"></strong></div>
+          <div><span class="text-xs text-[#7B8499] block">Assigned Table</span><strong id="conf-table" class="text-[#D4AF37]"></strong></div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="parking.html" class="btn-gold px-6 py-3 rounded-full text-sm">Book Parking Slot</a>
+          <a href="menu.html" class="btn-glass px-6 py-3 rounded-full text-sm">Pre-Browse Menu</a>
+          <a href="my-orders.html" class="btn-glass px-6 py-3 rounded-full text-sm">View My Orders</a>
+        </div>
+      </div>
+
+      <div id="res-form-wrap" class="glass-card rounded-[32px] p-6 sm:p-10 border border-[#D4AF37]/30">
+        <form id="reservation-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="res-name" class="text-xs text-[#B6BEC9] mb-1.5 block">Full Name *</label>
+            <input id="res-name" type="text" required placeholder="Your full name" class="luxury-input" />
+          </div>
+          <div>
+            <label for="res-email" class="text-xs text-[#B6BEC9] mb-1.5 block">Email Address *</label>
+            <input id="res-email" type="email" required placeholder="name@example.com" class="luxury-input" />
+          </div>
+          <div>
+            <label for="res-phone" class="text-xs text-[#B6BEC9] mb-1.5 block">Phone Number *</label>
+            <input id="res-phone" type="tel" required placeholder="+94 77 123 4567" class="luxury-input" />
+          </div>
+          <div>
+            <label for="res-date" class="text-xs text-[#B6BEC9] mb-1.5 block">Date *</label>
+            <input id="res-date" type="date" required class="luxury-input" />
+          </div>
+          <div>
+            <label for="res-time" class="text-xs text-[#B6BEC9] mb-1.5 block">Time Slot *</label>
+            <select id="res-time" class="luxury-input">
+              <option value="12:30">12:30 PM (Lunch)</option>
+              <option value="18:30">06:30 PM (Sunset)</option>
+              <option value="19:30" selected>07:30 PM (Prime Dinner)</option>
+              <option value="20:30">08:30 PM (Evening)</option>
+              <option value="21:30">09:30 PM (Late Lounge)</option>
+            </select>
+          </div>
+          <div>
+            <label for="res-guests" class="text-xs text-[#B6BEC9] mb-1.5 block">Number of Guests *</label>
+            <input id="res-guests" type="number" min="1" max="20" value="4" required class="luxury-input" />
+          </div>
+          <div class="md:col-span-2">
+            <span class="text-xs text-[#B6BEC9] mb-2 block">Select Table Experience</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="table_zone" value="Indoor Luxury Lounge" checked class="peer hidden" />
+                <div class="glass-card rounded-2xl p-4 text-center peer-checked:border-[#D4AF37] peer-checked:bg-[#D4AF37]/10">
+                  <i class="fa-solid fa-couch text-[#D4AF37] mb-1"></i>
+                  <div class="text-xs font-semibold">Indoor Lounge</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="table_zone" value="Garden Courtyard" class="peer hidden" />
+                <div class="glass-card rounded-2xl p-4 text-center peer-checked:border-[#D4AF37] peer-checked:bg-[#D4AF37]/10">
+                  <i class="fa-solid fa-leaf text-[#00D26A] mb-1"></i>
+                  <div class="text-xs font-semibold">Garden Courtyard</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="table_zone" value="Chef's Table" class="peer hidden" />
+                <div class="glass-card rounded-2xl p-4 text-center peer-checked:border-[#D4AF37] peer-checked:bg-[#D4AF37]/10">
+                  <i class="fa-solid fa-crown text-[#FF7A00] mb-1"></i>
+                  <div class="text-xs font-semibold">Chef's Table</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="table_zone" value="Private VIP Suite" class="peer hidden" />
+                <div class="glass-card rounded-2xl p-4 text-center peer-checked:border-[#D4AF37] peer-checked:bg-[#D4AF37]/10">
+                  <i class="fa-solid fa-champagne-glasses text-[#D4AF37] mb-1"></i>
+                  <div class="text-xs font-semibold">VIP Suite</div>
+                </div>
+              </label>
+            </div>
+          </div>
+          <div class="md:col-span-2">
+            <label for="res-requests" class="text-xs text-[#B6BEC9] mb-1.5 block">Special Requests (Optional)</label>
+            <textarea id="res-requests" rows="2" placeholder="Anniversary setup, dietary preferences, wheelchair access..." class="luxury-input"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="btn-gold w-full py-4 rounded-full text-sm font-semibold">
+              Confirm Table Reservation (Demo) <i class="fa-solid fa-calendar-check ml-2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const today = new Date().toISOString().split('T')[0];
+      const dateEl = document.getElementById('res-date');
+      dateEl.min = today;
+      dateEl.value = params.get('date') || today;
+      if (params.get('time')) document.getElementById('res-time').value = params.get('time');
+      if (params.get('guests')) document.getElementById('res-guests').value = params.get('guests');
+
+      const user = window.TGCStore.getDemoUser();
+      if (user) document.getElementById('res-name').value = user.username;
+
+      document.getElementById('reservation-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('res-name').value.trim();
+        const date = dateEl.value;
+        const time = document.getElementById('res-time').value;
+        const guests = parseInt(document.getElementById('res-guests').value, 10) || 2;
+        const zone = document.querySelector('input[name="table_zone"]:checked')?.value || 'Indoor Luxury Lounge';
+        const tableNum = Math.floor(Math.random() * 24) + 1;
+
+        window.TGCStore.addOrder({
+          username: name,
+          food: `Table Reservation (${zone} - ${guests} Guests on ${date})`,
+          quantity: guests,
+          table_number: tableNum,
+          delivery_estimated_time: time,
+          parking_slot: null,
+          status: 'pending',
+          total: 0
+        });
+
+        document.getElementById('conf-name').textContent = name;
+        document.getElementById('conf-dt').textContent = `${date} · ${time}`;
+        document.getElementById('conf-guests').textContent = `${guests} Guests`;
+        document.getElementById('conf-zone').textContent = zone;
+        document.getElementById('conf-table').textContent = `Table #${tableNum}`;
+
+        document.getElementById('res-form-wrap').classList.add('hidden');
+        document.getElementById('res-confirmed').classList.remove('hidden');
+        window.showToast('Demo reservation confirmed!', 'success');
+      });
+    })();
+  </script>
+</body>
+</html>

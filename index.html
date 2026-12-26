@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gallery Cafe — Luxury Dining &amp; Culinary Artistry</title>
+  <meta name="description" content="Experience Colombo's 2026 luxury futuristic dining destination. Fine Sri Lankan, Italian, Japanese, Seafood & Reserve Coffee." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+
+  <div id="tgc-header"></div>
+
+  <!-- 1. HERO SECTION -->
+  <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1920&q=85" alt="The Gallery Cafe Luxury Interior" class="w-full h-full object-cover scale-105 opacity-45" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/85 via-[#0B0F19]/65 to-[#0B0F19]"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/70 to-transparent"></div>
+    </div>
+    <canvas id="hero-particles" class="absolute inset-0 z-0 pointer-events-none opacity-60"></canvas>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-7">
+        <div class="hero-stagger inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-[#D4AF37]/30 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-[#00D26A] animate-ping"></span>
+          <span class="text-xs uppercase tracking-[0.22em] text-[#D4AF37] font-medium">Colombo's 2026 Fine Dining Ecosystem</span>
+        </div>
+
+        <h1 class="hero-stagger font-display text-4xl sm:text-6xl xl:text-7xl font-bold leading-[1.08] tracking-tight">
+          Where Culinary Art <br />
+          Meets <span class="text-gold-gradient italic">Timeless Luxury</span>
+        </h1>
+
+        <p class="hero-stagger text-[#B6BEC9] text-base sm:text-lg max-w-2xl leading-relaxed">
+          From smoky Sri Lankan heritage kottu and saffron biryani to wood-fired Neapolitan pizza, Nobu-inspired sushi, and Reserve single-origin coffee — curated in a dark-luxury architectural sanctuary.
+        </p>
+
+        <div class="hero-stagger flex flex-wrap items-center gap-4 pt-2">
+          <a href="reservation.html" class="btn-gold px-7 py-4 rounded-full inline-flex items-center gap-2.5 text-sm sm:text-base">
+            <i class="fa-solid fa-calendar-check"></i> Reserve Your Table
+          </a>
+          <a href="menu.html" class="btn-glass px-7 py-4 rounded-full inline-flex items-center gap-2.5 text-sm sm:text-base">
+            <i class="fa-solid fa-utensils text-[#D4AF37]"></i> Explore Menu
+          </a>
+          <button onclick="openAIConcierge()" class="inline-flex items-center gap-2 text-sm text-[#D4AF37] hover:text-white transition px-3 py-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Ask AI Chef
+          </button>
+        </div>
+
+        <div class="hero-stagger flex flex-wrap items-center gap-6 pt-4 text-xs text-[#B6BEC9]">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-star text-[#D4AF37]"></i>
+            <span>4.9/5 Guest Rating (2,400+ Reviews)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-square-parking text-[#00D26A]"></i>
+            <span><a href="parking.html" class="underline hover:text-white">Smart Valet &amp; Parking Slots</a></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Dish Spotlight -->
+      <div class="lg:col-span-5 relative">
+        <div class="glass-card rounded-[28px] p-5 relative animate-float border border-[#D4AF37]/30">
+          <div class="relative rounded-2xl overflow-hidden h-72 sm:h-80 mb-5">
+            <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=900&q=85" alt="Grand Seafood Platter" class="w-full h-full object-cover" />
+            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0B0F19]/80 backdrop-blur-md border border-[#D4AF37]/40 text-[11px] font-semibold text-[#D4AF37]">
+              <i class="fa-solid fa-crown mr-1"></i> Chef's Spotlight
+            </div>
+            <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-[#0B0F19]/85 backdrop-blur-md text-xs font-bold text-white">
+              LKR 4,850
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display text-2xl font-bold">Grand Seafood Platter</h3>
+              <p class="text-xs text-[#B6BEC9] mt-1">Butter-poached lobster, jumbo prawns &amp; garlic calamari</p>
+            </div>
+            <a href="food-details.html?id=sf-1" aria-label="View Grand Seafood Platter" class="w-11 h-11 rounded-full btn-gold flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hidden sm:flex glass-card rounded-2xl p-3.5 items-center gap-3 absolute -bottom-5 -left-8 border border-white/15">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=80" alt="Wagyu Burger" class="w-12 h-12 rounded-xl object-cover" />
+          <div>
+            <p class="text-xs font-semibold text-white">Wagyu Beef Burger</p>
+            <p class="text-[11px] text-[#D4AF37]"><i class="fa-solid fa-fire text-[#FF7A00] mr-1"></i>Trending #1 Today</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. RESTAURANT STATISTICS -->
+  <section class="py-12 border-y border-white/10 bg-[#131A29]/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass-card rounded-2xl p-6 text-center" data-aos="fade-up">
+        <div class="font-display text-3xl sm:text-4xl font-bold text-gold-gradient" data-counter="120" data-suffix="+">0</div>
+        <p class="text-xs sm:text-sm text-[#B6BEC9] mt-1 uppercase tracking-wider">Signature Dishes</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="font-display text-3xl sm:text-4xl font-bold text-gold-gradient" data-counter="10000" data-suffix="+">0</div>
+        <p class="text-xs sm:text-sm text-[#B6BEC9] mt-1 uppercase tracking-wider">Happy Customers</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="200">
+        <div class="font-display text-3xl sm:text-4xl font-bold text-gold-gradient" data-counter="5000" data-suffix="+">0</div>
+        <p class="text-xs sm:text-sm text-[#B6BEC9] mt-1 uppercase tracking-wider">Table Reservations</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="300">
+        <div class="font-display text-3xl sm:text-4xl font-bold text-gold-gradient" data-counter="12" data-suffix="+">0</div>
+        <p class="text-xs sm:text-sm text-[#B6BEC9] mt-1 uppercase tracking-wider">Years of Excellence</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT GALLERY CAFE + CHEF HIGHLIGHT -->
+  <section id="about" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 grid grid-cols-2 gap-4" data-aos="fade-right">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80" alt="Luxury Ambience" class="rounded-3xl h-72 w-full object-cover shadow-2xl mt-8" />
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=700&q=80" alt="Executive Chef" class="rounded-3xl h-72 w-full object-cover shadow-2xl" />
+      </div>
+      <div class="lg:col-span-6 space-y-6" data-aos="fade-left">
+        <span class="text-xs uppercase tracking-[0.28em] text-[#D4AF37] font-semibold">Our Heritage &amp; Craft</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold leading-tight">
+          A Sanctuary of <span class="text-gold-gradient">Art, Coffee &amp; Haute Cuisine</span>
+        </h2>
+        <p class="text-[#B6BEC9] leading-relaxed">
+          Nestled in the heart of Colombo, The Gallery Cafe unites contemporary art exhibitions, freshly roasted single-origin coffee, and a world-class kitchen led by Executive Chef Rohan Perera. Every plate is composed like a gallery piece.
+        </p>
+        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+          <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=200&q=80" alt="Chef Rohan" class="w-16 h-16 rounded-2xl object-cover border border-[#D4AF37]/40" />
+          <div>
+            <h4 class="font-display text-lg font-bold">Chef Rohan Perera</h4>
+            <p class="text-xs text-[#D4AF37]">Executive Culinary Director · 18 Yrs International Experience</p>
+            <p class="text-xs text-[#B6BEC9] mt-1">“We honor Ceylon spices with modern French &amp; Japanese precision.”</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <a href="about.html" class="btn-gold px-6 py-3 rounded-full text-sm">Discover Our Story</a>
+          <a href="gallery.html" class="btn-glass px-6 py-3 rounded-full text-sm">View 52+ Food Gallery</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ALL 12 FOOD CATEGORIES -->
+  <section class="py-16 bg-[#131A29]/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Global Culinary Palette</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Curated Food Categories</h2>
+        </div>
+        <a href="menu.html" class="text-sm text-[#D4AF37] hover:underline">View Full Interactive Menu <i class="fa-solid fa-arrow-right ml-1"></i></a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" data-aos="fade-up">
+        <a href="menu.html?category=Sri+Lankan" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-pepper-hot"></i></div>
+          <h3 class="font-semibold text-sm">Sri Lankan</h3>
+          <p class="text-[11px] text-[#7B8499]">Kottu, Biryani &amp; Rice</p>
+        </a>
+        <a href="menu.html?category=Italian" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-[#FF7A00]/15 text-[#FF7A00] flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-pizza-slice"></i></div>
+          <h3 class="font-semibold text-sm">Italian</h3>
+          <p class="text-[11px] text-[#7B8499]">Wood-Fired &amp; Pasta</p>
+        </a>
+        <a href="menu.html?category=Chinese" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-[#00D26A]/15 text-[#00D26A] flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-bowl-rice"></i></div>
+          <h3 class="font-semibold text-sm">Chinese</h3>
+          <p class="text-[11px] text-[#7B8499]">Wok Fried &amp; Nasi</p>
+        </a>
+        <a href="menu.html?category=Indian" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-[#FF6B35]/15 text-[#FF6B35] flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <h3 class="font-semibold text-sm">Indian</h3>
+          <p class="text-[11px] text-[#7B8499]">Tandoori &amp; Curries</p>
+        </a>
+        <a href="menu.html?category=Japanese" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-fish-fins"></i></div>
+          <h3 class="font-semibold text-sm">Japanese</h3>
+          <p class="text-[11px] text-[#7B8499]">Sushi Set &amp; Ramen</p>
+        </a>
+        <a href="menu.html?category=BBQ+%26+Grill" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-[#FF4D4D]/15 text-[#FF4D4D] flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-drumstick-bite"></i></div>
+          <h3 class="font-semibold text-sm">BBQ &amp; Grill</h3>
+          <p class="text-[11px] text-[#7B8499]">Flame-Seared Cuts</p>
+        </a>
+        <a href="menu.html?category=Seafood" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-cyan-400/15 text-cyan-400 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-shrimp"></i></div>
+          <h3 class="font-semibold text-sm">Seafood</h3>
+          <p class="text-[11px] text-[#7B8499]">Platters &amp; Lobster</p>
+        </a>
+        <a href="menu.html?category=Burgers" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-[#FF7A00]/15 text-[#FF7A00] flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-burger"></i></div>
+          <h3 class="font-semibold text-sm">Burgers</h3>
+          <p class="text-[11px] text-[#7B8499]">Wagyu &amp; Zinger</p>
+        </a>
+        <a href="menu.html?category=Pizza" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-pizza-slice"></i></div>
+          <h3 class="font-semibold text-sm">Pizza</h3>
+          <p class="text-[11px] text-[#7B8499]">Margherita &amp; Seafood</p>
+        </a>
+        <a href="menu.html?category=Pasta" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-amber-300/15 text-amber-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-wheat-awn"></i></div>
+          <h3 class="font-semibold text-sm">Pasta</h3>
+          <p class="text-[11px] text-[#7B8499]">Alfredo &amp; Lasagna</p>
+        </a>
+        <a href="menu.html?category=Desserts" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-pink-400/15 text-pink-400 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-cake-candles"></i></div>
+          <h3 class="font-semibold text-sm">Desserts</h3>
+          <p class="text-[11px] text-[#7B8499]">Lava Cake &amp; Sundaes</p>
+        </a>
+        <a href="menu.html?category=Beverages" class="glass-card rounded-2xl p-4 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-mug-hot"></i></div>
+          <h3 class="font-semibold text-sm">Beverages</h3>
+          <p class="text-[11px] text-[#7B8499]">Reserve Coffee &amp; Mocktails</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SIGNATURE MENU & TRENDING DISHES -->
+  <section id="menu" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Most Ordered &amp; Trending</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-1">Signature Menu</h2>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <div class="relative flex-1 sm:w-72">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#7B8499]"></i>
+            <input id="home-menu-search" type="text" aria-label="Search signature dishes" placeholder="Search Biryani, Kottu, Burger..." class="luxury-input pl-11" />
+          </div>
+          <a href="menu.html" class="btn-gold px-6 py-3 rounded-xl text-sm text-center whitespace-nowrap">Full Menu <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+      </div>
+
+      <div id="home-filter-pills" class="flex flex-wrap gap-2.5 mb-8">
+        <button data-cat="Trending" class="filter-pill active px-4 py-2 rounded-full text-xs font-semibold bg-[#D4AF37] text-[#0B0F19]">Trending Now</button>
+        <button data-cat="All" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">All Dishes</button>
+        <button data-cat="Sri Lankan" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Sri Lankan</button>
+        <button data-cat="Burgers" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Burgers</button>
+        <button data-cat="Pizza" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Pizza</button>
+        <button data-cat="Pasta" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Pasta</button>
+        <button data-cat="Seafood" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Seafood</button>
+        <button data-cat="Desserts" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Desserts</button>
+        <button data-cat="Beverages" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-[#B6BEC9] hover:bg-white/10">Beverages</button>
+      </div>
+
+      <div id="home-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 6. FEATURED FOODS INTERACTIVE CAROUSEL -->
+  <section class="py-16 bg-[#131A29]/60 border-y border-white/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex items-end justify-between">
+      <div>
+        <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Visual Gastronomy</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Featured Culinary Showcase</h2>
+      </div>
+      <div class="flex gap-2">
+        <button aria-label="Previous slide" class="swiper-feat-prev w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-[#D4AF37]"><i class="fa-solid fa-chevron-left"></i></button>
+        <button aria-label="Next slide" class="swiper-feat-next w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-[#D4AF37]"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="swiper featuredSwiper px-4 sm:px-8">
+      <div class="swiper-wrapper" id="featured-swiper-wrapper"></div>
+    </div>
+  </section>
+
+  <!-- 7. TODAY'S SPECIALS -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#FF7A00] font-semibold">Limited-Time Promotions</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Today's Exclusive Specials</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl overflow-hidden group" data-aos="fade-up">
+          <div class="h-52 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=80" alt="Seafood Night" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#FF7A00] text-white text-xs font-bold">20% OFF</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-2xl font-bold mb-2">Grand Seafood Platter Night</h3>
+            <p class="text-sm text-[#B6BEC9] mb-4">Complimentary botanical mocktails for two with every Grand Seafood Platter ordered after 7 PM.</p>
+            <a href="offers.html" class="text-sm text-[#D4AF37] font-semibold hover:underline">Claim Offer <i class="fa-solid fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+        <div class="glass-card rounded-3xl overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
+          <div class="h-52 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Reserve Happy Hour" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#D4AF37] text-[#0B0F19] text-xs font-bold">HAPPY HOUR</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-2xl font-bold mb-2">Reserve Coffee &amp; Lava Cake</h3>
+            <p class="text-sm text-[#B6BEC9] mb-4">Daily 3 PM – 6 PM pairing: Single-origin Reserve Espresso with warm Molten Chocolate Lava Cake.</p>
+            <a href="offers.html" class="text-sm text-[#D4AF37] font-semibold hover:underline">View Pairing <i class="fa-solid fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+        <div class="glass-card rounded-3xl overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
+          <div class="h-52 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" alt="Royal Biryani Feast" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#00D26A] text-[#0B0F19] text-xs font-bold">FAMILY COMBO</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-2xl font-bold mb-2">Royal Biryani &amp; Kottu Feast</h3>
+            <p class="text-sm text-[#B6BEC9] mb-4">Serves 4 guests with Chicken Biryani, Signature Kottu, Tandoori Chicken &amp; 4 Fresh Juices.</p>
+            <a href="offers.html" class="text-sm text-[#D4AF37] font-semibold hover:underline">Order Combo <i class="fa-solid fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. QUICK TABLE RESERVATION & VIP PARKING -->
+  <section class="py-16 bg-gradient-to-b from-[#131A29]/60 to-[#0B0F19]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-[32px] p-8 sm:p-12 border border-[#D4AF37]/30 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Instant Booking</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold">Reserve Your Premium Dining Experience</h2>
+          <p class="text-sm text-[#B6BEC9] leading-relaxed">
+            Choose your preferred indoor lounge, garden courtyard, or Chef's Table. Need secure parking? Reserve your dedicated parking slot in one click.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <span class="px-3 py-1.5 rounded-full bg-[#00D26A]/15 text-[#00D26A] text-xs font-medium"><i class="fa-solid fa-circle-check mr-1"></i>14 Tables Available Tonight</span>
+            <a href="parking.html" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-[#D4AF37] border border-[#D4AF37]/30"><i class="fa-solid fa-car mr-1"></i>Book Parking Slot</a>
+          </div>
+        </div>
+        <form action="reservation.html" method="GET" class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="quick-res-date" class="text-xs text-[#B6BEC9] mb-1.5 block">Preferred Date</label>
+            <input id="quick-res-date" type="date" name="date" required class="luxury-input" />
+          </div>
+          <div>
+            <label for="quick-res-time" class="text-xs text-[#B6BEC9] mb-1.5 block">Dining Time</label>
+            <select id="quick-res-time" name="time" class="luxury-input">
+              <option value="18:30">06:30 PM (Sunset)</option>
+              <option value="19:30" selected>07:30 PM (Prime)</option>
+              <option value="20:30">08:30 PM (Evening)</option>
+              <option value="21:30">09:30 PM (Late Lounge)</option>
+            </select>
+          </div>
+          <div>
+            <label for="quick-res-guests" class="text-xs text-[#B6BEC9] mb-1.5 block">Guest Count</label>
+            <select id="quick-res-guests" name="guests" class="luxury-input">
+              <option value="2">2 Guests</option>
+              <option value="4" selected>4 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="8">8+ VIP Group</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm font-semibold">Continue Reservation <i class="fa-solid fa-arrow-right ml-1"></i></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CUSTOMER REVIEWS -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Guest Testimonials</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Loved by Colombo &amp; Global Travelers</h2>
+      </div>
+      <div class="swiper reviewSwiper pb-10">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide glass-card rounded-3xl p-7">
+            <div class="flex text-[#D4AF37] text-sm mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="text-sm text-[#B6BEC9] leading-relaxed mb-6">“The Grand Seafood Platter and Truffle Alfredo rival Michelin-starred dining rooms in Singapore. The dark architectural lighting is pure magic.”</p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Amaya" class="w-11 h-11 rounded-full object-cover" />
+              <div><h4 class="font-semibold text-sm">Amaya Fernando</h4><span class="text-xs text-[#7B8499]">Colombo 07 · Verified Guest</span></div>
+            </div>
+          </div>
+          <div class="swiper-slide glass-card rounded-3xl p-7">
+            <div class="flex text-[#D4AF37] text-sm mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="text-sm text-[#B6BEC9] leading-relaxed mb-6">“Best Chicken Kottu and Royal Biryani in town, elevated to fine dining. Being able to book my parking slot online made the evening effortless.”</p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Dilan" class="w-11 h-11 rounded-full object-cover" />
+              <div><h4 class="font-semibold text-sm">Dilan Jayawardena</h4><span class="text-xs text-[#7B8499]">Food Critic · Verified Guest</span></div>
+            </div>
+          </div>
+          <div class="swiper-slide glass-card rounded-3xl p-7">
+            <div class="flex text-[#D4AF37] text-sm mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="text-sm text-[#B6BEC9] leading-relaxed mb-6">“Starbucks Reserve-level coffee paired with warm Molten Lava Cake. The courtyard ambiance at night feels like a luxury resort.”</p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80" alt="Elena" class="w-11 h-11 rounded-full object-cover" />
+              <div><h4 class="font-semibold text-sm">Elena Rostova</h4><span class="text-xs text-[#7B8499]">Travel Blogger · Verified Guest</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. INSTAGRAM-STYLE FOOD GALLERY -->
+  <section class="py-16 bg-[#131A29]/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">@TheGalleryCafeColombo</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Culinary Gallery</h2>
+        </div>
+        <a href="gallery.html" class="btn-glass px-5 py-2.5 rounded-full text-xs font-semibold">Explore All 52+ Photos <i class="fa-solid fa-images ml-1"></i></a>
+      </div>
+      <div id="home-gallery-masonry" class="masonry-grid"></div>
+    </div>
+  </section>
+
+  <!-- 11. CONTACT & LOCATION -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-stretch">
+      <div class="lg:col-span-5 glass-card rounded-3xl p-8 flex flex-col justify-between space-y-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Visit Us</span>
+          <h2 class="font-display text-3xl font-bold mt-2 mb-4">Colombo's Iconic Dining Address</h2>
+          <div class="space-y-4 text-sm text-[#B6BEC9]">
+            <p class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-[#D4AF37] mt-1"></i><span>No. 2 Alfred House Road, Colombo 00300, Sri Lanka</span></p>
+            <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-[#D4AF37]"></i><span>+94 11 258 2162</span></p>
+            <p class="flex items-center gap-3"><i class="fa-solid fa-envelope text-[#D4AF37]"></i><span>concierge@thegallerycafe.lk</span></p>
+            <p class="flex items-start gap-3"><i class="fa-solid fa-clock text-[#D4AF37] mt-1"></i><span>Mon – Sun: 10:00 AM – 11:30 PM<br /><span class="text-xs text-[#7B8499]">Valet &amp; Smart Parking available</span></span></p>
+          </div>
+        </div>
+        <a href="contact.html" class="btn-gold py-3.5 rounded-xl text-center text-sm">Send a Message / FAQ</a>
+      </div>
+      <div class="lg:col-span-7 glass-card rounded-3xl overflow-hidden min-h-[320px]">
+        <iframe title="The Gallery Cafe Location" class="w-full h-full min-h-[320px] grayscale contrast-125 opacity-85" src="https://maps.google.com/maps?q=Colombo%2003%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="tgc-lightbox" class="hidden fixed inset-0 z-[9998] bg-black/90 backdrop-blur-lg flex items-center justify-center p-4">
+    <button onclick="document.getElementById('tgc-lightbox').classList.add('hidden')" aria-label="Close Lightbox" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+    <div class="max-w-3xl w-full text-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] mx-auto rounded-2xl shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="font-display text-xl text-[#D4AF37] mt-4"></p>
+    </div>
+  </div>
+
+  <div id="tgc-footer"></div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const dateInput = document.getElementById('quick-res-date');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        dateInput.min = today;
+      }
+
+      const grid = document.getElementById('home-menu-grid');
+      const searchInput = document.getElementById('home-menu-search');
+      const pills = document.querySelectorAll('#home-filter-pills .filter-pill');
+      let currentCat = 'Trending';
+
+      function renderMenu() {
+        const allItems = window.TGCStore.getAllMenuItems();
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const favs = window.TGCStore.getFavorites();
+        let items = allItems.filter((item) => {
+          const matchCat = currentCat === 'All' ? true : (currentCat === 'Trending' ? item.trending : item.category === currentCat);
+          const matchQ = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        if (currentCat === 'Trending' && !q) items = items.slice(0, 8);
+
+        grid.innerHTML = items.map((item) => {
+          const isFav = favs.includes(item.id);
+          const safeName = item.name.replace(/'/g, "\\'");
+          return `
+            <div class="glass-card dish-card flex flex-col justify-between">
+              <div>
+                <div class="dish-img-wrap h-52">
+                  <a href="food-details.html?id=${encodeURIComponent(item.id)}">
+                    <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover" />
+                  </a>
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0B0F19]/80 backdrop-blur-md text-[10px] font-semibold text-[#D4AF37] border border-[#D4AF37]/30">${item.tag || 'Signature'}</span>
+                  <button onclick="TGCStore.toggleFavorite('${item.id}', '${safeName}'); renderHomeMenu();" aria-label="Toggle favorite for ${item.name}" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0B0F19]/75 backdrop-blur-md flex items-center justify-center ${isFav ? 'text-[#FF4D4D]' : 'text-white/80 hover:text-[#FF4D4D]'} transition">
+                    <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart text-xs"></i>
+                  </button>
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between text-xs text-[#B6BEC9] mb-1.5">
+                    <span>${item.category}</span>
+                    <span class="text-[#D4AF37] font-semibold"><i class="fa-solid fa-star mr-1"></i>${item.rating || 4.8}</span>
+                  </div>
+                  <a href="food-details.html?id=${encodeURIComponent(item.id)}" class="font-display text-lg font-bold text-white hover:text-[#D4AF37] transition block line-clamp-1">${item.name}</a>
+                  <p class="text-xs text-[#B6BEC9] line-clamp-2 mt-1.5 leading-relaxed">${item.description}</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-white/10">
+                <span class="font-accent font-bold text-[#D4AF37]">LKR ${Number(item.price).toLocaleString()}</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick='TGCStore.addToCart(${JSON.stringify({id: item.id, name: item.name, price: item.price, image: item.image, category: item.category})})' class="w-8 h-8 rounded-full bg-[#D4AF37]/15 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0F19] flex items-center justify-center transition" title="Quick Add to Cart" aria-label="Add ${item.name} to cart">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                  </button>
+                  <a href="food-details.html?id=${encodeURIComponent(item.id)}" class="px-3.5 py-1.5 rounded-full btn-glass text-xs font-medium">Details</a>
+                </div>
+              </div>
+            </div>`;
+        }).join('') || '<p class="col-span-full text-center text-[#B6BEC9] py-10">No matching dishes found. Try another search.</p>';
+      }
+      window.renderHomeMenu = renderMenu;
+
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pills.forEach((b) => { b.classList.remove('bg-[#D4AF37]', 'text-[#0B0F19]'); b.classList.add('bg-white/5', 'text-[#B6BEC9]'); });
+          btn.classList.add('bg-[#D4AF37]', 'text-[#0B0F19]');
+          btn.classList.remove('bg-white/5', 'text-[#B6BEC9]');
+          currentCat = btn.dataset.cat;
+          renderMenu();
+        });
+      });
+      searchInput.addEventListener('input', renderMenu);
+      renderMenu();
+
+      const featWrap = document.getElementById('featured-swiper-wrapper');
+      featWrap.innerHTML = window.TGCStore.getAllMenuItems().slice(0, 22).map((item) => `
+        <div class="swiper-slide !w-64 sm:!w-72">
+          <a href="food-details.html?id=${encodeURIComponent(item.id)}" class="block glass-card rounded-2xl overflow-hidden group">
+            <div class="h-44 overflow-hidden relative">
+              <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-transparent to-transparent"></div>
+              <span class="absolute bottom-2.5 left-3 text-xs font-semibold text-[#D4AF37]">LKR ${Number(item.price).toLocaleString()}</span>
+            </div>
+            <div class="p-4">
+              <h4 class="font-display font-bold text-base truncate">${item.name}</h4>
+              <p class="text-[11px] text-[#7B8499]">${item.category} · ${item.prepTime || '18 mins'}</p>
+            </div>
+          </a>
+        </div>`).join('');
+
+      new Swiper('.featuredSwiper', {
+        slidesPerView: 'auto',
+        spaceBetween: 18,
+        freeMode: true,
+        navigation: { nextEl: '.swiper-feat-next', prevEl: '.swiper-feat-prev' }
+      });
+
+      new Swiper('.reviewSwiper', {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+      });
+
+      const masonry = document.getElementById('home-gallery-masonry');
+      masonry.innerHTML = window.TGC_GALLERY.slice(0, 12).map((g) => `
+        <div class="masonry-item glass-card rounded-2xl overflow-hidden cursor-pointer group" onclick="document.getElementById('lightbox-img').src='${g.img}'; document.getElementById('lightbox-caption').textContent='${g.title} — ${g.cat}'; document.getElementById('tgc-lightbox').classList.remove('hidden');">
+          <div class="relative overflow-hidden">
+            <img src="${g.img}" alt="${g.title}" loading="lazy" class="w-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-[#D4AF37]">${g.cat}</span>
+                <h4 class="font-display text-base font-bold text-white">${g.title}</h4>
+              </div>
+            </div>
+          </div>
+        </div>`).join('');
+
+      const canvas = document.getElementById('hero-particles');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+        resize();
+        window.addEventListener('resize', resize);
+        const dots = Array.from({ length: 36 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 0.8,
+          vy: -(Math.random() * 0.35 + 0.15)
+        }));
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = 'rgba(212, 175, 55, 0.55)';
+          dots.forEach((d) => {
+            d.y += d.vy;
+            if (d.y < 0) { d.y = canvas.height; d.x = Math.random() * canvas.width; }
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          requestAnimationFrame(draw);
+        }
+        draw();
+      }
+    })();
+  </script>
+</body>
+</html>

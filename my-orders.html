@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders &amp; Reservations (Demo) | The Gallery Cafe</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Guest Portal · Demo Mode</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">My Orders &amp; Reservations</h1>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="btn-glass px-5 py-2.5 rounded-full text-xs"><i class="fa-solid fa-print mr-2"></i>Print Receipt</button>
+          <a href="menu.html" class="btn-gold px-5 py-2.5 rounded-full text-xs">New Order</a>
+        </div>
+      </div>
+
+      <div class="demo-banner rounded-2xl p-4 mb-6 flex items-center justify-between gap-3 text-xs text-[#F3D97D]">
+        <span><i class="fa-solid fa-circle-info mr-2"></i><strong>DEMO MODE:</strong> Showing sample records plus any orders, reservations, or parking slots you created in this browser.</span>
+      </div>
+
+      <div class="glass-card rounded-3xl overflow-x-auto p-6">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-xs uppercase text-[#D4AF37]">
+              <th class="py-3 px-4">#ID</th>
+              <th class="py-3 px-4">Guest</th>
+              <th class="py-3 px-4">Item / Reservation</th>
+              <th class="py-3 px-4">Qty</th>
+              <th class="py-3 px-4">Table</th>
+              <th class="py-3 px-4">Est. Time</th>
+              <th class="py-3 px-4">Parking</th>
+              <th class="py-3 px-4">Status</th>
+            </tr>
+          </thead>
+          <tbody id="my-orders-body" class="divide-y divide-white/10"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const orders = window.TGCStore.getOrders();
+      const tbody = document.getElementById('my-orders-body');
+      if (!orders.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-[#B6BEC9]">No demo orders or reservations found yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = orders.map((row) => {
+        const badge = row.status === 'accepted'
+          ? 'bg-[#00D26A]/20 text-[#00D26A]'
+          : (row.status === 'rejected' ? 'bg-[#FF4D4D]/20 text-[#FF4D4D]' : 'bg-[#D4AF37]/20 text-[#D4AF37]');
+        const label = (row.status || 'pending').charAt(0).toUpperCase() + (row.status || 'pending').slice(1);
+        return `
+          <tr class="hover:bg-white/5">
+            <td class="py-3.5 px-4 font-semibold">#${row.id}</td>
+            <td class="py-3.5 px-4 text-[#B6BEC9]">${row.username || 'Guest'}</td>
+            <td class="py-3.5 px-4">${row.food || 'Parking Reservation'}</td>
+            <td class="py-3.5 px-4">${row.quantity ?? '-'}</td>
+            <td class="py-3.5 px-4">${row.table_number ? 'Table #' + row.table_number : '-'}</td>
+            <td class="py-3.5 px-4">${row.delivery_estimated_time || '-'}</td>
+            <td class="py-3.5 px-4">${row.parking_slot ? 'P-' + row.parking_slot : '-'}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badge}">${label}</span></td>
+          </tr>`;
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

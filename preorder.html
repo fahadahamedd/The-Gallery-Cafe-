@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-Order Dish | The Gallery Cafe</title>
+  <meta name="description" content="Schedule your meal ahead of arrival at The Gallery Cafe." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="py-16">
+    <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Express Kitchen</span>
+        <h1 class="font-display text-4xl font-bold mt-2">Pre-Order Your <span class="text-gold-gradient">Meal</span></h1>
+        <p class="text-sm text-[#B6BEC9] mt-2">Schedule your dish ahead of arrival so it is served piping hot.</p>
+      </div>
+
+      <div id="preorder-success" class="hidden mb-6 p-4 rounded-2xl bg-[#00D26A]/15 border border-[#00D26A]/40 text-[#00D26A] text-sm text-center">
+        <p id="preorder-success-msg"></p>
+        <div class="mt-2"><a href="my-orders.html" class="underline font-semibold">View My Orders (Demo)</a></div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-8 border border-[#D4AF37]/30">
+        <form id="preorder-form" class="space-y-5">
+          <div>
+            <label for="po-guest" class="text-xs text-[#B6BEC9] mb-1.5 block">Guest Name *</label>
+            <input id="po-guest" type="text" required placeholder="Your name" class="luxury-input" />
+          </div>
+          <div>
+            <label for="po-dish" class="text-xs text-[#B6BEC9] mb-1.5 block">Select Dish *</label>
+            <select id="po-dish" required class="luxury-input"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="po-qty" class="text-xs text-[#B6BEC9] mb-1.5 block">Quantity *</label>
+              <input id="po-qty" type="number" value="1" min="1" max="20" required class="luxury-input" />
+            </div>
+            <div>
+              <label for="po-time" class="text-xs text-[#B6BEC9] mb-1.5 block">Preferred Time</label>
+              <input id="po-time" type="time" value="19:30" class="luxury-input" />
+            </div>
+          </div>
+          <button type="submit" class="btn-gold w-full py-3.5 rounded-full text-sm font-semibold">
+            Confirm Pre-Order (Demo) <i class="fa-solid fa-clock ml-2"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const dishSelect = document.getElementById('po-dish');
+      const items = window.TGCStore.getAllMenuItems();
+      dishSelect.innerHTML = items.map((m) =>
+        `<option value="${m.id}">[${m.category}] ${m.name} — LKR ${Number(m.price).toLocaleString()}</option>`
+      ).join('');
+
+      const user = window.TGCStore.getDemoUser();
+      if (user) document.getElementById('po-guest').value = user.username;
+
+      document.getElementById('preorder-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const guest = document.getElementById('po-guest').value.trim() || 'Demo Guest';
+        const dishId = dishSelect.value;
+        const dish = items.find((m) => m.id === dishId);
+        const qty = Math.max(1, parseInt(document.getElementById('po-qty').value, 10) || 1);
+        const time = document.getElementById('po-time').value || '19:30';
+        if (!dish) return;
+
+        window.TGCStore.addOrder({
+          username: guest,
+          food: dish.name,
+          quantity: qty,
+          table_number: null,
+          delivery_estimated_time: time,
+          parking_slot: null,
+          status: 'pending',
+          total: Number(dish.price) * qty
+        });
+
+        document.getElementById('preorder-success-msg').textContent = `Demo pre-order placed for ${qty} x ${dish.name} at ${time}!`;
+        document.getElementById('preorder-success').classList.remove('hidden');
+        window.showToast('Pre-order saved in Demo Mode', 'success');
+      });
+    })();
+  </script>
+</body>
+</html>

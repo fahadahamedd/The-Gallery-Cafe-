@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Sign In (Demo) | The Gallery Cafe</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/luxury.css" />
+</head>
+<body class="bg-[#0B0F19] text-white antialiased pb-20 lg:pb-0">
+  <div id="tgc-header"></div>
+
+  <section class="min-h-[80vh] flex items-center justify-center py-12 px-4">
+    <div class="max-w-md w-full glass-card rounded-[28px] p-8 border border-[#D4AF37]/30">
+      <div class="text-center mb-6">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Demo Access</span>
+        <h1 class="font-display text-3xl font-bold mt-1">Member Sign In</h1>
+        <p class="text-xs text-[#7B8499] mt-2">Frontend demonstration only — no password is stored.</p>
+      </div>
+      <form id="email-demo-login" class="space-y-4">
+        <input id="demo-email-input" type="email" required aria-label="Email address" placeholder="Email address (e.g. guest@example.com)" class="luxury-input" />
+        <button type="submit" class="btn-gold w-full py-3.5 rounded-full text-sm font-semibold">Continue as Demo Customer</button>
+      </form>
+      <p class="text-center text-xs text-[#B6BEC9] mt-5">
+        Need Staff or Admin demo access? <a href="account.html" class="text-[#D4AF37] underline">Go to Account Portal</a>
+      </p>
+    </div>
+  </section>
+
+  <div id="tgc-footer"></div>
+
+  <script src="assets/js/menu-data.js"></script>
+  <script src="assets/js/demo-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.getElementById('email-demo-login').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('demo-email-input').value.trim();
+      const name = email.split('@')[0] || 'Demo Guest';
+      window.TGCStore.setDemoUser(name, 'Customer');
+      window.showToast(`Welcome, ${name} (Demo Mode)`, 'success');
+      setTimeout(() => { window.location.href = 'cart.html'; }, 350);
+    });
+  </script>
+</body>
+</html>
