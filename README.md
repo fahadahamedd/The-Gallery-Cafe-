@@ -4,6 +4,7 @@ A modern, responsive, dark-luxury frontend-only transformation of **The Gallery 
 
 > **Note:** The original PHP/MySQL application in the parent directory remains untouched. This `github-pages-site/` directory contains zero PHP code, zero database credentials, and zero `.sql` dumps.
 
+preview - https://fahadahamedd.github.io/The-Gallery-Cafe-/index.html
 ---
 
 ## Page Mapping (PHP &rarr; Static HTML)
